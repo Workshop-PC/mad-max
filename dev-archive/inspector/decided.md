@@ -49,3 +49,11 @@ Answered, with the reason. Raised again only if it gets clearly worse.
 - **Seen:** 2026-11-24
 - **Verdict:** fix later: board row "[PD] mmvr/hrvr shared VR half (OpenXR thread, dxgi hooks, frame hand-off, log/ini) into one library both mods build from"
 <!-- inspector {"id": "I-0006", "kind": "DUPLICATE", "path": "dev-archive/mmvr/src/mmvr_xr.cpp", "detail": "hard-reset/dev-archive/hrvr/src/hrvr_xr.cpp", "value": 144, "seen": "2026-11-24", "what": "About 144 lines match hard-reset/dev-archive/hrvr/src/hrvr_xr.cpp, starting at line 3.", "fix": "If it is a shared helper, keep one copy and use it from both places.", "examples": ["from line 3"], "note": "", "session": "cb0b9f58-d6f0-4ecc-b9c1-1e4139ebf99c"} -->
+
+### I-0008 · DUPLICATE · dev-archive/mmvr/src/mmvr_stereo.cpp
+- **What:** About 12 lines match hard-reset/dev-archive/hrvr/src/hrvr_stereo.cpp, starting at line 77.
+- **Where:** `from line 77`
+- **Suggested fix:** If it is a shared helper, keep one copy and use it from both places.
+- **Seen:** 2026-11-24
+- **Verdict:** fix later: board row "[PD] mmvr/hrvr share their whole game-neutral VR half ... one library both mods build from"
+<!-- inspector {"id": "I-0008", "kind": "DUPLICATE", "path": "dev-archive/mmvr/src/mmvr_stereo.cpp", "detail": "hard-reset/dev-archive/hrvr/src/hrvr_stereo.cpp", "value": 12, "seen": "2026-11-24", "what": "About 12 lines match hard-reset/dev-archive/hrvr/src/hrvr_stereo.cpp, starting at line 77.", "fix": "If it is a shared helper, keep one copy and use it from both places.", "examples": ["from line 77"], "note": "", "session": "cb0b9f58-d6f0-4ecc-b9c1-1e4139ebf99c", "verdict_value": 12} -->
