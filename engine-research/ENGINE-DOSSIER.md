@@ -47,6 +47,31 @@ and what the live sessions checked.
   (GeneralMM-type blocks), `0x77e569`/`0x77e6ff` via `0x76de02`, `0x64408c`, `0x8e7633` -> the engine's Map wrapper
   `0xf24742`/`0xf247f2` (callers `0xf277a8`/`0xf27728`/`0xf2782a`). [measured 2026-11-24, b004, n=2 reports]
 
+- **The game's D3D11 device is created with flags 0 and is NOT multithread-protected.** Any D3D11 call from
+  another thread (our capture, our OpenXR copies) while the draw thread works hung the game (b005, b008, b009).
+  `ID3D10Multithread::SetMultithreadProtected(TRUE)` on the game's device (mmvr `mt_protect=1`) fixed every hang.
+  [measured 2026-11-24, b010, n=3 runs]
+- **Per-frame draw:** the draw thread loop `0x8a1aa0` calls DrawFrame(R) (RVA `0x89f820`) at `0x8a1ad0`, with
+  `R = *(void**)0x141715b50`. Inside it, three calls run once per frame and must not run twice: `0x89fb70` ->
+  `0x89e200` (countdown), `0x89fb97` -> `0x8fabf0` and `0x89fb9c` -> `0x8faa90` (buffer flips). [measured static
+  reader job 2; verified-live b007-b012: two DrawFrame calls per frame draw two pictures]
+- **Camera snapshot S** = `[GFX+0x5e8]`, `GFX = *(void**)(base+0x1715f90)` (S = R+0x310). Layout: CamWorld +0x54 (row 0
+  right, eye position +0x84), Proj +0x154, View +0x194, ViewProj +0x1d4; Prev* +0x14/+0x214/+0x254/+0x294 (feed motion
+  blur and velocity only); base FOV +0x598, render FOV +0x59c, near/far +0x5a8/+0x5ac. Row vectors; view space x
+  right, y up, looking down -z (same as OpenXR). The per-draw context is filled from S by `0x8dfc10`
+  (WorldViewProj = World x ctx+0xd70, camera-relative; eye at ctx+0xee0). [measured static reader jobs 2-3;
+  writing S per eye verified-live b010-b012]
+- **Projection:** 9 routines rebuild a symmetric projection from FOV/aspect (`0x9ee7d0`); an off-axis per-eye
+  projection written into S+0x154 is used as written. [static: reader job 3; live: b012]
+- **Running DrawFrame twice is not clean:** the second eye shows leaked state (darker, white patches, the car twice)
+  and the game crashes, c0000005 at `+0x8bda8d` on menu changes (b007, b010) and at `+0xf28a8a` in gameplay
+  (b012, ~5.5 min). [measured 2026-11-24; cause: under study, reader job 5]
+- **Camera writer** `0x140878270` writes the active camera ([GFX+0x5e0] +0x94/+0xd4); camera system
+  `*(void**)0x141715ff8`; per-camera finisher `0x1408926f0` via `0x14089a1f0`. Player character =
+  `*(*(*(void**)0x141715fb8+0x37a8)+0x20)`, CCharacter+0x1d8 = world 4x4 (position +0x208). Bone matrix
+  `0x140108e30(char, hash, out[16])`: "Head" 0xa877d9cc, "Camera" 0xb5adaf2e. [inferred-static, reader job 4]
+- The HUD is probably the `0x8f6d20` pass list; `0x88fad0` is a fade controller, not the HUD. [inferred-static, job 3]
+
 ## 3. Where things are
 
 | What | Where | Tag |
@@ -83,3 +108,9 @@ and what the live sessions checked.
 ## 5. Dead ends
 
 - The engine's HTTP console as a control route: not listening in retail (no sockets). [measured 2026-11-24]
+- Capturing each eye's picture on the draw thread (b008): hangs, because of the unprotected device (above). Mode 2
+  (copy to private textures on the draw thread, hand over at Present) works once protection is on. [measured]
+- The OpenXR Simulator MCP `capture_screenshot` times out on this simulator version; staging `tools/simshot.py`
+  writes the request file directly. [measured 2026-11-24]
+- A debugger attach (ghidrust) leaves the game as a zombie process that holds dxgi.dll until the server exits.
+  [measured 2026-11-24]

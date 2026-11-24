@@ -15,6 +15,7 @@ void  cfg_str(const char* key, const char* def, char* out, int n);
 // ---- dxgi side (mmvr_dxgi.cpp) ----
 // Called from Present (render thread), before the real Present.
 void mmvr_on_present(IDXGISwapChain* sc);
+ID3D11Texture2D* mmvr_game_backbuffer();   // the game's current back buffer (AddRef'd), or NULL
 
 
 // ---- OpenXR (mmvr_xr.cpp) ----
@@ -45,6 +46,7 @@ void probe_on_present(ID3D11Device* dev);   // render thread, every game Present
 bool stereo_install();                            // at attach: eye patch, camera hook, per-eye RenderCameraView
 void stereo_capture_commit(int eye);              // inside stereo_capture_eye, after the copy, under the mutex
 bool stereo_views_for_submit(XrEyeView out[2]);   // XR thread: views of the newest committed eye pictures
-bool stereo_took_frame();                         // render thread at Present: this frame's eyes were captured
+int  stereo_took_frame();                         // at Present: 0 = not stereo, 1 = eyes captured, 2 = eyes in the private textures
+bool stereo_capture_private(int eye);             // mmvr_frame.cpp, draw thread: capture mode 2
 void stereo_recenter();
 void stereo_capture_eye(int eye, ID3D11Texture2D* src);   // mmvr_frame.cpp: render thread, game context

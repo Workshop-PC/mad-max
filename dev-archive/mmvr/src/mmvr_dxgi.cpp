@@ -50,6 +50,13 @@ static HRESULT STDMETHODCALLTYPE hk_ResizeTarget(IDXGISwapChain* sc, const DXGI_
     return o_ResizeTarget(sc, &d);
 }
 
+// The game's current back buffer (AddRef'd; the caller releases it), or NULL before the game's swapchain exists.
+ID3D11Texture2D* mmvr_game_backbuffer() {
+    ID3D11Texture2D* bb = NULL;
+    if (!g_game_sc || FAILED(g_game_sc->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)&bb))) return NULL;
+    return bb;
+}
+
 static void hook_swapchain(IDXGISwapChain* sc) {
     if (!g_game_sc) { g_game_sc = sc; mmvr_log("game swapchain %p", (void*)sc); }
     else { mmvr_log("another swapchain %p (not the game's; passed through)", (void*)sc); }
