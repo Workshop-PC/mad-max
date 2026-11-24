@@ -31,6 +31,13 @@ const uint32_t FlipA               = 0x008fabf0;   // idx = 1 - idx (double-buff
 const uint32_t FlipB               = 0x008faa90;   // idx = 1 - idx
 const uint32_t Countdown           = 0x0089e200;   // capture/countdown on [R+0x124]
 const uint32_t GfxGlobal           = 0x01715f90;   // GFX = *(void**)(base + this)
+const uint32_t Site_GuiOverlay     = 0x0089fb0b;   // E8: call 0x8f6d20, the GUI/HUD overlay (reader job 5: crashes at +0x8bda8d when run twice)
+const uint32_t GuiOverlay          = 0x008f6d20;
+const uint32_t Site_FadeTimer      = 0x0089fb39;   // E8: call 0x88fad0, the post/fade timer, advanced by dt each call (reader job 5)
+const uint32_t FadeTimer           = 0x0088fad0;
+}
+namespace rblk {
+const uint32_t FrameDt = 0x188c;        // float in R: the frame time DrawFrame passes on to the composite and the fade timer
 }
 namespace snap {
 const uint32_t SnapshotInGfx = 0x5e8;   // S = *(uint8_t**)(GFX + this)
@@ -58,6 +65,10 @@ static uint8_t* g_base = NULL;
 struct SkipSite { uint8_t* at; uint8_t orig[5]; };
 static SkipSite g_skip[kMaxSkipSites];
 static int g_nskip = 0;
+// b013 (reader job 5): the GUI overlay runs in one draw only, and the first draw gets dt = 0 with the fade timer skipped,
+// so per-call post-processing state advances once per frame. ini: gui_once, first_dt0 (live).
+static SkipSite g_gui_site = {}, g_fade_site = {};
+static int g_gui_once = 1, g_first_dt0 = 1;
 
 static float g_world_scale = 1.0f;
 static int g_swap_eyes = 0;
@@ -166,6 +177,7 @@ static void eye_projection(const float* game_proj, const float fov[4], float* ou
 }
 
 // Place S's camera at one eye: CamWorld_e = Eye_e x CamWorld, View = inverse, Proj = the eye's own, ViewProj.
+static int g_eye_proj = 1;   // b014: 0 = keep the game's projection (the lighting passes rebuild positions from its FOV)
 static void set_eye_pose(uint8_t* S, const XrEyeView& v) {
     float* cw = (float*)(S + snap::CamWorld);
     float t[3] = { (v.pos[0] - g_ref_pos[0]) * g_world_scale, (v.pos[1] - g_ref_pos[1]) * g_world_scale,
@@ -173,7 +185,7 @@ static void set_eye_pose(uint8_t* S, const XrEyeView& v) {
     float e[16]; eye_matrix(v.quat, t, e);
     mat_mul(e, cw, cw);
     rigid_inverse(cw, (float*)(S + snap::View));
-    eye_projection((const float*)(S + snap::Proj), v.fov, (float*)(S + snap::Proj));
+    if (g_eye_proj) eye_projection((const float*)(S + snap::Proj), v.fov, (float*)(S + snap::Proj));
     mat_mul((const float*)(S + snap::View), (const float*)(S + snap::Proj), (float*)(S + snap::ViewProj));
 }
 
@@ -200,10 +212,14 @@ static unsigned g_trace_until = kTraceFrames;   // trace again for a few frames 
 static void reload_switches() {
     int d = cfg_int("stereo_draws", 2) == 1 ? 1 : 2, k = cfg_int("stereo_skip", 1), sh = cfg_int("stereo_shift", 1), c = cfg_int("stereo_capture", 1);
     int hp = cfg_int("head_pose", 1), sw = cfg_int("swap_eyes", 0);   // live since b013
-    if (d == g_draws && k == g_do_skip && sh == g_do_shift && c == g_do_capture && hp == g_head_pose && sw == g_swap_eyes) return;
-    g_draws = d; g_do_skip = k; g_do_shift = sh; g_do_capture = c; g_head_pose = hp; g_swap_eyes = sw;
+    int go = cfg_int("gui_once", 1), dz = cfg_int("first_dt0", 1);   // live since b013
+    int ep = cfg_int("eye_proj", 1);   // live since b014
+    if (d == g_draws && k == g_do_skip && sh == g_do_shift && c == g_do_capture && hp == g_head_pose && sw == g_swap_eyes &&
+        go == g_gui_once && dz == g_first_dt0 && ep == g_eye_proj) return;
+    g_draws = d; g_do_skip = k; g_do_shift = sh; g_do_capture = c; g_head_pose = hp; g_swap_eyes = sw; g_gui_once = go; g_first_dt0 = dz; g_eye_proj = ep;
     g_trace_until = g_frames + kTraceFrames;
-    mmvr_log("stereo: switches now draws %d skip %d shift %d capture %d head_pose %d swap_eyes %d (frame %u)", d, k, sh, c, hp, sw, g_frames);
+    mmvr_log("stereo: switches now draws %d skip %d shift %d capture %d head_pose %d swap_eyes %d gui_once %d first_dt0 %d eye_proj %d (frame %u)",
+             d, k, sh, c, hp, sw, go, dz, ep, g_frames);
 }
 static void dsf_wrapper(void* R) {
     XrEyeView v[2];
@@ -221,7 +237,7 @@ static void dsf_wrapper(void* R) {
         mmvr_log("stereo: recentred at head position %.3f %.3f %.3f", g_ref_pos[0], g_ref_pos[1], g_ref_pos[2]);
     }
     if (g_frames % kReloadEveryFrames == 0) reload_switches();
-    if (g_head_pose)   // jitter recorder: the head pose the camera is WRITTEN with this frame (b014; b010-b012 never called it: "0.00 camera writes")
+    if (g_head_pose)   // jitter recorder: the head pose the camera is WRITTEN with this frame (b013; b010-b012 never called it: "0.00 camera writes")
         jl_camera_q(v[0].quat[0], v[0].quat[1], v[0].quat[2], v[0].quat[3],
                     0.5f * (v[0].pos[0] + v[1].pos[0]), 0.5f * (v[0].pos[1] + v[1].pos[1]), 0.5f * (v[0].pos[2] + v[1].pos[2]));
     g_step_draw = 1;
@@ -231,19 +247,30 @@ static void dsf_wrapper(void* R) {
         LONG st = 100 + (eye + 1) * 10;
         g_step_draw = st + 2;
         g_pending[eye] = v[eye];
-        if (g_head_pose) set_eye_pose(S, v[eye]);   // the eye's own FOV goes to OpenXR unchanged
+        if (g_head_pose) {
+            set_eye_pose(S, v[eye]);   // eye_proj 1: the eye's own FOV goes to OpenXR unchanged
+            if (!g_eye_proj) memcpy(g_pending[eye].fov, fov, sizeof fov);   // eye_proj 0: the picture has the game's FOV
+        }
         else {
             if (g_do_shift) shift_eye(S, eye == 0 ? -half : half);
             memcpy(g_pending[eye].fov, fov, sizeof fov);
         }
         bool first = (k == 0 && g_draws > 1 && g_do_skip);
+        bool dt0 = (k == 0 && g_draws > 1 && g_first_dt0 && g_fade_site.at);
+        bool no_gui = (k == 1 && g_gui_once && g_gui_site.at);
+        float* dt = (float*)((uint8_t*)R + rblk::FrameDt);
+        float dt_saved = *dt;
         if (first) set_skips(true);
-        TRACE("stereo trace f%u eye %d: draw (skips %d)", g_frames, eye, (int)first);
+        if (dt0) { *dt = 0.0f; write_code(g_fade_site.at, kNop5, 5); }
+        if (no_gui) write_code(g_gui_site.at, kNop5, 5);
+        TRACE("stereo trace f%u eye %d: draw (skips %d, dt0 %d, no gui %d, dt %.4f)", g_frames, eye, (int)first, (int)dt0, (int)no_gui, dt_saved);
         g_step_draw = st + 3;
         g_draw_frame(R);
         g_step_draw = st + 4;
         TRACE("stereo trace f%u eye %d: drawn", g_frames, eye);
         if (first) set_skips(false);
+        if (dt0) { *dt = dt_saved; write_code(g_fade_site.at, g_fade_site.orig, 5); }
+        if (no_gui) write_code(g_gui_site.at, g_gui_site.orig, 5);
         if (g_do_capture) { capture(eye); g_step_draw = st + 5; TRACE("stereo trace f%u eye %d: captured", g_frames, eye); }
         memcpy(S, saved, snap::SaveBytes);
     }
@@ -275,6 +302,16 @@ bool stereo_install() {
                      (unsigned long long)(p - g_base), (unsigned long long)(t - g_base));
         }
     }
+    // b013: the GUI overlay and fade timer call sites, checked by their targets (another game build: the switch stays off).
+    struct { uint32_t site, target; SkipSite* out; const char* name; } b14[2] = {
+        { rva::Site_GuiOverlay, rva::GuiOverlay, &g_gui_site, "GUI overlay" },
+        { rva::Site_FadeTimer, rva::FadeTimer, &g_fade_site, "fade timer" } };
+    for (auto& b : b14) {
+        uint8_t* p = g_base + b.site;
+        if (call_target(p) == g_base + b.target) { b.out->at = p; memcpy(b.out->orig, p, 5); mmvr_log("stereo: %s call at %06x found", b.name, b.site); }
+        else mmvr_log("stereo: %06x is not the %s call; that switch stays off", b.site, b.name);
+    }
+    g_gui_once = cfg_int("gui_once", 1); g_first_dt0 = cfg_int("first_dt0", 1); g_eye_proj = cfg_int("eye_proj", 1);
     if (g_nskip < 3) { mmvr_log("stereo: found %d of the 3 once-per-frame calls; stereo off", g_nskip); return false; }
     g_draw_frame = (DrawFrameFn)df;
     uint8_t* stub = alloc_near(site, 64);

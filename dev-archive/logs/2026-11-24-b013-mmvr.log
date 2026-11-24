@@ -1,0 +1,293 @@
+[12:18:21.779] === mmvr attached, PID 18984 ===
+[12:18:21.780] stereo: once-per-frame call at 89fb70 -> 89e200 (skipped for the first eye)
+[12:18:21.780] stereo: once-per-frame call at 89fb97 -> 8fabf0 (skipped for the first eye)
+[12:18:21.780] stereo: once-per-frame call at 89fb9c -> 8faa90 (skipped for the first eye)
+[12:18:21.780] stereo: GUI overlay call at 89fb0b found
+[12:18:21.780] stereo: fade timer call at 89fb39 found
+[12:18:21.780] stereo: installed (3 once-per-frame calls found, world_scale 1.00, swap_eyes 0; draws 2 skip 1 shift 1 capture 2 head_pose 1)
+[12:18:21.781] env DISABLE_XR_APILAYER_NOVENDOR_OBSMirror=1
+[12:18:21.781] env XRFPS_DISABLE=1
+[12:18:21.781] XR_RUNTIME_JSON set from the ini: %LOCALAPPDATA%\Programs\OpenXR-Simulator\openxr_simulator.json
+[12:18:25.429] CreateDXGIFactory1 -> 0x00000000
+[12:18:25.429] factory CreateSwapChain hooked
+[12:18:25.429] factory CreateSwapChainForHwnd hooked
+[12:18:25.758] CreateSwapChain -> 0x00000000
+[12:18:25.758] game swapchain 0000000018FA6700
+[12:18:25.758] Present hooked (vtable slot 8)
+[12:18:25.758] swapchain 1280x720 format 29 buffers 3 windowed 1 swapeffect 0
+[12:18:26.497] first Present (sync 1 flags 0)
+[12:18:26.497] game device: creation flags 0x0 (SINGLETHREADED 0), multithread-protected 0
+[12:18:26.497] game device: multithread protection switched ON (mt_protect=1)
+[12:18:26.507] OpenXR runtime: OpenXR Simulator Runtime 1.0.34
+[12:18:26.509] CreateDXGIFactory1 -> 0x00000000
+[12:18:26.509] CreateDXGIFactory1 -> 0x00000000
+[12:18:26.558] our D3D11 device on adapter 0: 0x00000000
+[12:18:26.558] runtime recommends 1280x1400 per eye; using 1280x720
+[12:18:26.561] OpenXR session ready: format 29, 3 images per eye
+[12:18:26.564] VR start: ok (XR thread 16068, own device)
+[12:18:26.564] session state -> 1
+[12:18:26.564] session state -> 2
+[12:18:26.568] capture mode 2 ready: private eye textures on the game device
+[12:18:26.596] CreateSwapChainForHwnd -> 0x00000000
+[12:18:26.596] another swapchain 0000000033C0D100 (not the game's; passed through)
+[12:18:26.596] swapchain 1728x572 format 28 buffers 2 windowed 1 swapeffect 4
+[12:18:26.608] session state -> 3
+[12:18:26.608] session state -> 4
+[12:18:26.608] session state -> 5
+[12:18:26.608] frame 0: xrWaitFrame ...
+[12:18:26.609] frame 0: xrBeginFrame ...
+[12:18:26.611] frame 0: acquire ...
+[12:18:26.611] frame 0: wait image ...
+[12:18:26.612] frame 0: acquire ...
+[12:18:26.612] frame 0: wait image ...
+[12:18:26.612] frame 0: xrEndFrame ...
+[12:18:26.643] frame 0: frame done
+[12:18:26.643] frame 1: xrWaitFrame ...
+[12:18:26.644] frame 1: xrBeginFrame ...
+[12:18:26.644] frame 1: acquire ...
+[12:18:26.644] frame 1: wait image ...
+[12:18:26.644] frame 1: acquire ...
+[12:18:26.644] frame 1: wait image ...
+[12:18:26.644] frame 1: xrEndFrame ...
+[12:18:26.660] frame 1: frame done
+[12:18:26.660] frame 2: xrWaitFrame ...
+[12:18:26.660] frame 2: xrBeginFrame ...
+[12:18:26.660] frame 2: acquire ...
+[12:18:26.660] frame 2: wait image ...
+[12:18:26.660] frame 2: acquire ...
+[12:18:26.660] frame 2: wait image ...
+[12:18:26.660] frame 2: xrEndFrame ...
+[12:18:26.676] frame 2: frame done
+[12:18:26.677] frame 3: xrWaitFrame ...
+[12:18:26.677] frame 3: xrBeginFrame ...
+[12:18:26.677] frame 3: acquire ...
+[12:18:26.677] frame 3: wait image ...
+[12:18:26.677] frame 3: acquire ...
+[12:18:26.677] frame 3: wait image ...
+[12:18:26.677] frame 3: xrEndFrame ...
+[12:18:26.694] frame 3: frame done
+[12:18:26.694] frame 4: xrWaitFrame ...
+[12:18:26.694] frame 4: xrBeginFrame ...
+[12:18:26.694] frame 4: acquire ...
+[12:18:26.694] frame 4: wait image ...
+[12:18:26.694] frame 4: acquire ...
+[12:18:26.694] frame 4: wait image ...
+[12:18:26.694] frame 4: xrEndFrame ...
+[12:18:26.710] frame 4: frame done
+[12:18:26.710] frame 5: xrWaitFrame ...
+[12:18:26.710] frame 5: xrBeginFrame ...
+[12:18:26.710] frame 5: acquire ...
+[12:18:26.711] frame 5: wait image ...
+[12:18:26.711] frame 5: acquire ...
+[12:18:26.711] frame 5: wait image ...
+[12:18:26.711] frame 5: xrEndFrame ...
+[12:18:26.727] frame 5: frame done
+[12:18:26.727] frame 6: xrWaitFrame ...
+[12:18:26.727] frame 6: xrBeginFrame ...
+[12:18:26.727] frame 6: acquire ...
+[12:18:26.727] frame 6: wait image ...
+[12:18:26.727] frame 6: acquire ...
+[12:18:26.727] frame 6: wait image ...
+[12:18:26.727] frame 6: xrEndFrame ...
+[12:18:26.743] frame 6: frame done
+[12:18:26.744] frame 7: xrWaitFrame ...
+[12:18:26.744] frame 7: xrBeginFrame ...
+[12:18:26.744] frame 7: acquire ...
+[12:18:26.744] frame 7: wait image ...
+[12:18:26.745] frame 7: acquire ...
+[12:18:26.745] frame 7: wait image ...
+[12:18:26.745] frame 7: xrEndFrame ...
+[12:18:26.760] frame 7: frame done
+[12:18:26.760] frame 8: xrWaitFrame ...
+[12:18:26.760] frame 8: xrBeginFrame ...
+[12:18:26.761] frame 8: acquire ...
+[12:18:26.761] frame 8: wait image ...
+[12:18:26.761] frame 8: acquire ...
+[12:18:26.761] frame 8: wait image ...
+[12:18:26.761] frame 8: xrEndFrame ...
+[12:18:26.777] frame 8: frame done
+[12:18:26.777] frame 9: xrWaitFrame ...
+[12:18:26.777] frame 9: xrBeginFrame ...
+[12:18:26.777] frame 9: acquire ...
+[12:18:26.777] frame 9: wait image ...
+[12:18:26.777] frame 9: acquire ...
+[12:18:26.777] frame 9: wait image ...
+[12:18:26.777] frame 9: xrEndFrame ...
+[12:18:26.794] frame 9: frame done
+[12:18:26.794] frame 10: xrWaitFrame ...
+[12:18:26.794] frame 10: xrBeginFrame ...
+[12:18:26.794] frame 10: acquire ...
+[12:18:26.794] frame 10: wait image ...
+[12:18:26.794] frame 10: acquire ...
+[12:18:26.794] frame 10: wait image ...
+[12:18:26.794] frame 10: xrEndFrame ...
+[12:18:26.810] frame 10: frame done
+[12:18:26.810] frame 11: xrWaitFrame ...
+[12:18:26.810] frame 11: xrBeginFrame ...
+[12:18:26.811] frame 11: acquire ...
+[12:18:26.811] frame 11: wait image ...
+[12:18:26.811] frame 11: acquire ...
+[12:18:26.811] frame 11: wait image ...
+[12:18:26.811] frame 11: xrEndFrame ...
+[12:18:26.827] frame 11: frame done
+[12:18:27.354] stereo: recentred at head position 0.000 1.700 0.000
+[12:18:27.354] stereo trace f0: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:18:27.354] stereo trace f0 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.4477)
+[12:18:27.354] stereo trace f0 eye 0: drawn
+[12:18:27.354] stereo trace f0 eye 0: captured
+[12:18:27.354] stereo trace f0 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.4477)
+[12:18:27.355] stereo trace f0 eye 1: drawn
+[12:18:27.355] stereo trace f0 eye 1: captured
+[12:18:27.355] stereo: frame 1, eye distance 0.0640 m x scale 1.00, fov h 97.1 v 65.0 deg
+[12:18:27.370] stereo trace f1: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:18:27.370] stereo trace f1 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.1783)
+[12:18:27.371] stereo trace f1 eye 0: drawn
+[12:18:27.371] stereo trace f1 eye 0: captured
+[12:18:27.371] stereo trace f1 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.1783)
+[12:18:27.371] stereo trace f1 eye 1: drawn
+[12:18:27.371] stereo trace f1 eye 1: captured
+[12:18:27.387] stereo trace f2: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:18:27.387] stereo trace f2 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.1783)
+[12:18:27.387] stereo trace f2 eye 0: drawn
+[12:18:27.387] stereo trace f2 eye 0: captured
+[12:18:27.387] stereo trace f2 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.1783)
+[12:18:27.387] stereo trace f2 eye 1: drawn
+[12:18:27.387] stereo trace f2 eye 1: captured
+[12:18:41.403] XR frame 900, game frame 722 (4 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:18:56.403] XR frame 1800, game frame 1622 (4 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:19:01.824] stereo: frame 1800, eye distance 0.0640 m x scale 1.00, fov h 80.5 v 50.9 deg
+[12:19:11.355] XR frame 2700, game frame 2516 (4 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:19:26.354] XR frame 3600, game frame 3416 (4 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:19:41.354] XR frame 4500, game frame 4315 (4 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:19:51.699] stereo: frame 3600, eye distance 0.0640 m x scale 1.00, fov h 97.1 v 65.0 deg
+[12:19:56.353] XR frame 5400, game frame 5108 (7 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:20:11.353] XR frame 6300, game frame 6007 (7 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:20:24.541] stereo: frame 5400, eye distance 0.0640 m x scale 1.00, fov h 86.7 v 56.0 deg
+[12:20:26.354] XR frame 7200, game frame 6907 (7 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:20:41.991] XR frame 8100, game frame 7801 (7 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:20:57.034] XR frame 9000, game frame 8585 (8 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:20:59.674] stereo: frame 7200, eye distance 0.0640 m x scale 1.00, fov h 86.7 v 56.0 deg
+[12:21:12.081] XR frame 9900, game frame 9470 (9 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:21:17.145] stereo: switches now draws 2 skip 1 shift 0 capture 2 head_pose 0 swap_eyes 0 gui_once 1 first_dt0 1 (frame 8160)
+[12:21:17.145] stereo trace f8160: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:21:17.145] stereo trace f8160 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:21:17.161] stereo trace f8160 eye 0: drawn
+[12:21:17.161] stereo trace f8160 eye 0: captured
+[12:21:17.161] stereo trace f8160 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:21:17.164] stereo trace f8160 eye 1: drawn
+[12:21:17.164] stereo trace f8160 eye 1: captured
+[12:21:17.164] stereo trace f8161: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:21:17.165] stereo trace f8161 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:21:17.177] stereo trace f8161 eye 0: drawn
+[12:21:17.177] stereo trace f8161 eye 0: captured
+[12:21:17.177] stereo trace f8161 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:21:17.191] stereo trace f8161 eye 1: drawn
+[12:21:17.191] stereo trace f8161 eye 1: captured
+[12:21:17.191] stereo trace f8162: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:21:17.191] stereo trace f8162 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:21:17.195] stereo trace f8162 eye 0: drawn
+[12:21:17.195] stereo trace f8162 eye 0: captured
+[12:21:17.195] stereo trace f8162 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:21:17.198] stereo trace f8162 eye 1: drawn
+[12:21:17.199] stereo trace f8162 eye 1: captured
+[12:21:27.094] XR frame 10800, game frame 10370 (30 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:21:31.851] stereo: frame 9000, eye distance 0.0640 m x scale 1.00, fov h 86.7 v 56.0 deg
+[12:21:42.092] XR frame 11700, game frame 11269 (51 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:21:42.305] stereo: switches now draws 2 skip 1 shift 1 capture 2 head_pose 0 swap_eyes 0 gui_once 1 first_dt0 1 (frame 9600)
+[12:21:42.305] stereo trace f9600: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:21:42.305] stereo trace f9600 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:21:42.317] stereo trace f9600 eye 0: drawn
+[12:21:42.317] stereo trace f9600 eye 0: captured
+[12:21:42.317] stereo trace f9600 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:21:42.320] stereo trace f9600 eye 1: drawn
+[12:21:42.320] stereo trace f9600 eye 1: captured
+[12:21:42.320] stereo trace f9601: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:21:42.320] stereo trace f9601 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:21:42.334] stereo trace f9601 eye 0: drawn
+[12:21:42.334] stereo trace f9601 eye 0: captured
+[12:21:42.334] stereo trace f9601 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:21:42.337] stereo trace f9601 eye 1: drawn
+[12:21:42.337] stereo trace f9601 eye 1: captured
+[12:21:42.337] stereo trace f9602: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:21:42.338] stereo trace f9602 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:21:42.351] stereo trace f9602 eye 0: drawn
+[12:21:42.351] stereo trace f9602 eye 0: captured
+[12:21:42.351] stereo trace f9602 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:21:42.354] stereo trace f9602 eye 1: drawn
+[12:21:42.354] stereo trace f9602 eye 1: captured
+[12:21:57.100] XR frame 12600, game frame 12167 (68 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:22:03.877] stereo: frame 10800, eye distance 0.0640 m x scale 1.00, fov h 86.7 v 56.0 deg
+[12:22:03.879] stereo: switches now draws 2 skip 1 shift 1 capture 2 head_pose 1 swap_eyes 1 gui_once 1 first_dt0 1 (frame 10800)
+[12:22:03.879] stereo trace f10800: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:22:03.879] stereo trace f10800 eye 1: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:22:03.894] stereo trace f10800 eye 1: drawn
+[12:22:03.894] stereo trace f10800 eye 1: captured
+[12:22:03.894] stereo trace f10800 eye 0: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:22:03.897] stereo trace f10800 eye 0: drawn
+[12:22:03.897] stereo trace f10800 eye 0: captured
+[12:22:03.897] stereo trace f10801: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:22:03.897] stereo trace f10801 eye 1: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:22:03.912] stereo trace f10801 eye 1: drawn
+[12:22:03.912] stereo trace f10801 eye 1: captured
+[12:22:03.912] stereo trace f10801 eye 0: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:22:03.927] stereo trace f10801 eye 0: drawn
+[12:22:03.927] stereo trace f10801 eye 0: captured
+[12:22:03.927] stereo trace f10802: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:22:03.927] stereo trace f10802 eye 1: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:22:03.930] stereo trace f10802 eye 1: drawn
+[12:22:03.930] stereo trace f10802 eye 1: captured
+[12:22:03.930] stereo trace f10802 eye 0: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:22:03.946] stereo trace f10802 eye 0: drawn
+[12:22:03.946] stereo trace f10802 eye 0: captured
+[12:22:12.110] XR frame 13500, game frame 13068 (74 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:22:26.970] XR frame 14400, game frame 13938 (79 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:22:36.434] stereo: frame 12600, eye distance 0.0640 m x scale 1.00, fov h 86.7 v 56.0 deg
+[12:22:42.170] XR frame 15300, game frame 14836 (86 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:22:57.190] XR frame 16200, game frame 15715 (95 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:23:05.347] stereo: switches now draws 2 skip 1 shift 1 capture 2 head_pose 1 swap_eyes 0 gui_once 1 first_dt0 1 (frame 14160)
+[12:23:05.347] stereo trace f14160: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:23:05.347] stereo trace f14160 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:23:05.362] stereo trace f14160 eye 0: drawn
+[12:23:05.362] stereo trace f14160 eye 0: captured
+[12:23:05.362] stereo trace f14160 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:23:05.375] stereo trace f14160 eye 1: drawn
+[12:23:05.375] stereo trace f14160 eye 1: captured
+[12:23:05.375] stereo trace f14161: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:23:05.375] stereo trace f14161 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:23:05.392] stereo trace f14161 eye 0: drawn
+[12:23:05.392] stereo trace f14161 eye 0: captured
+[12:23:05.392] stereo trace f14161 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:23:05.395] stereo trace f14161 eye 1: drawn
+[12:23:05.395] stereo trace f14161 eye 1: captured
+[12:23:05.395] stereo trace f14162: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:23:05.395] stereo trace f14162 eye 0: draw (skips 1, dt0 1, no gui 0, dt 0.0167)
+[12:23:05.411] stereo trace f14162 eye 0: drawn
+[12:23:05.411] stereo trace f14162 eye 0: captured
+[12:23:05.411] stereo trace f14162 eye 1: draw (skips 0, dt0 0, no gui 1, dt 0.0167)
+[12:23:05.414] stereo trace f14162 eye 1: drawn
+[12:23:05.415] stereo trace f14162 eye 1: captured
+[12:23:09.751] stereo: frame 14400, eye distance 0.0640 m x scale 1.00, fov h 86.7 v 56.0 deg
+[12:23:12.177] XR frame 17100, game frame 16613 (96 game frames skipped a busy eye): head L(-0.028 1.701 0.016) q(0.041 0.259 -0.030 0.964)
+[12:23:27.130] XR frame 18000, game frame 17509 (96 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:23:41.363] stereo: frame 16200, eye distance 0.0640 m x scale 1.00, fov h 86.7 v 56.0 deg
+[12:23:42.129] XR frame 18900, game frame 18409 (96 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:23:57.129] XR frame 19800, game frame 19309 (96 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:24:12.128] XR frame 20700, game frame 20205 (104 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:24:12.994] stereo: frame 18000, eye distance 0.0640 m x scale 1.00, fov h 86.7 v 56.0 deg
+[12:24:19.478] stereo: switches now draws 1 skip 1 shift 1 capture 2 head_pose 1 swap_eyes 0 gui_once 1 first_dt0 1 (frame 18360)
+[12:24:19.478] stereo trace f18360: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:24:19.478] stereo trace f18360 eye 0: draw (skips 0, dt0 0, no gui 0, dt 0.0167)
+[12:24:19.493] stereo trace f18360 eye 0: drawn
+[12:24:19.493] stereo trace f18360 eye 0: captured
+[12:24:19.493] stereo trace f18361: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:24:19.493] stereo trace f18361 eye 0: draw (skips 0, dt0 0, no gui 0, dt 0.0166)
+[12:24:19.507] stereo trace f18361 eye 0: drawn
+[12:24:19.507] stereo trace f18361 eye 0: captured
+[12:24:19.507] stereo trace f18362: thread 22936, R 00000000829792D0, S 00000000829795E0
+[12:24:19.507] stereo trace f18362 eye 0: draw (skips 0, dt0 0, no gui 0, dt 0.0167)
+[12:24:19.510] stereo trace f18362 eye 0: drawn
+[12:24:19.510] stereo trace f18362 eye 0: captured
+[12:24:27.128] XR frame 21600, game frame 21106 (125 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:24:42.136] XR frame 22500, game frame 21924 (147 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)
+[12:24:44.826] stereo: frame 19800, eye distance 0.0640 m x scale 1.00, fov h 91.5 v 60.0 deg
+[12:24:57.135] XR frame 23400, game frame 22824 (147 game frames skipped a busy eye): head L(-0.032 1.700 0.000) q(0.000 0.000 0.000 1.000)

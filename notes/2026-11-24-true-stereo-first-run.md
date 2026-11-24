@@ -1,6 +1,6 @@
 # 2026-11-24: true stereo works in the simulator, but it is not stable yet
 
-Hands-off live session (/lm), GOG copy, no headset: checked with the OpenXR Simulator. Builds b001 to b013.
+Hands-off live session (/lm), GOG copy, no headset: checked with the OpenXR Simulator. Builds b001 to b014.
 
 ## What works
 
@@ -27,14 +27,33 @@ creates its device without multithread protection. Turning protection on (`mt_pr
   gameplay about 5.5 minutes in (b012). Crash dumps stay on this PC (they are too large and private for GitHub).
 - Workaround to quit: set `stereo_draws=1` in `mmvr\mmvr.ini` (it is re-read while running), wait 3 s, then quit.
 - The BeG0nE jitter reports showed "0.00 camera writes" because the mod never told the recorder when it wrote the
-  camera. Fixed in the source after b013 (built, not yet run).
+  camera. Wired in b013.
+
+## Later the same session: b013 and b014
+
+- b013 used the reader's job 5 fixes: the GUI is drawn in the first eye only, which stopped the menu crash, and the
+  first draw gets frame time 0. The HUD now shows in one eye until it gets its own VR layer.
+- Switches flipped live in the running game (the ini is re-read every 2 s) separated the causes:
+  - Two draws with the camera unchanged: both eyes clean and identical. Nothing leaks between the calls by itself.
+  - Eye shift only: clean stereo.
+  - The eye's own wider, off-centre projection: dark ground, cyan patches, a second car. The game rebuilds its
+    projection from its field-of-view number in several places (reader job 6), so the lighting no longer lines up.
+- b014 keeps the game's projection and applies the head pose. The view follows the head (30 degrees turned: 31 px
+  stereo), and both eyes start clean. Within seconds, though, the first-drawn eye falls back to the game camera's
+  framing with a dark ground and a ghost car. The ghost goes away when the buffer flips are not skipped in the first
+  draw.
+- Turning the head shows a cyan wedge where the game culled the terrain to its own view.
+- b014 crashed once at launch (the same +0xf28a8a crash as b012). It ran on the second launch.
+- The sweep's jitter report says the pose read stayed the same 86% of the time while the head turned. Hard Reset saw
+  the same with this simulator, so that question is settled there first.
 
 ## Closed by force
 
-- b005, b008, b009 hung and were ended by force; b007, b010, b012 crashed by themselves. The rest were quit through
+- b005, b008, b009 hung and were ended by force; b007, b010, b012 and the first b014 launch crashed by themselves. The rest were quit through
   the game's menus.
 
 ## Next
 
-Make the second draw clean: either save and restore what DrawFrame keeps from one call to the next, or repeat only
-the scene passes inside one DrawFrame. The reader's job 5 looks into both. See the board row.
+Run the reader's tests T2 (a symmetric eye projection with the game's FOV fields written to match) and T3 (the
+"previous frame" matrices set per eye). Then Option B: the scene passes per eye inside one DrawFrame. It is drafted
+and compiles in staging (mmvr_optionb_draft, ini option_b) but has never run. See the board row.

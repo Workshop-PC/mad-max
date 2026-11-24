@@ -70,6 +70,18 @@ and what the live sessions checked.
   `*(void**)0x141715ff8`; per-camera finisher `0x1408926f0` via `0x14089a1f0`. Player character =
   `*(*(*(void**)0x141715fb8+0x37a8)+0x20)`, CCharacter+0x1d8 = world 4x4 (position +0x208). Bone matrix
   `0x140108e30(char, hash, out[16])`: "Head" 0xa877d9cc, "Camera" 0xb5adaf2e. [inferred-static, reader job 4]
+- **GUI overlay:** DrawFrame calls it at `0x14089fb0b` (-> `0x8f6d20`). GUI items belong to the game thread, which
+  frees them on menu changes, so a second call crashes (`CRenderBlockGui::GetSortKey` 0x8bda50 reads a null texture).
+  Skipping that call in the second draw stopped the menu crash. [static: reader job 5; live: b013, b014]
+- **Projection is rebuilt, not only read:** the context fill copies S (Proj, View, ViewProj, Prev*, FOV +0x59c,
+  near/far) on every call, but nine callers of the symmetric builder `0x1409ee7d0` rebuild a projection from FOV,
+  aspect and near (post stages 0x8934a0 / 0x894080 / 0x894840; passes 0x8e9c31, 0x8eaca0, 0x8eb160, 0x8ec380,
+  0x8ed408, 0x8efcc3). An eye projection written only to S+0x154 leaves the lighting out of line (dark ground, cyan
+  patches). Shadow cascades and special views read per-frame camera records at [R+0x308] (frame mod 3) that the
+  game thread fills. [static: reader job 6; live: b013]
+- **Frame time:** DrawFrame passes dt [R+0x188c] to the composite 0x895fe0 and the fade timer 0x88fad0; the
+  composite keeps no history the next call reads; the exposure ring advances on the game thread. [inferred-static,
+  reader jobs 5-6]
 - The HUD is probably the `0x8f6d20` pass list; `0x88fad0` is a fade controller, not the HUD. [inferred-static, job 3]
 
 ## 3. Where things are
